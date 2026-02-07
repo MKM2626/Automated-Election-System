@@ -1,0 +1,334 @@
+// Function to increase the number in a list at a given index 
+FUNCTION increaseNum(1st, index):
+	IF 0 <= index < 1st.length:
+		1st[index] <-- index + 1
+	END IF 
+END increaseNum
+
+// Function to count specific character in a string
+FUNCTION characterCounter(inputString, character):
+	count <-- ""
+	FOR char IN inputString DO 
+		IF char = character THEN 
+			count <-- count + 1
+		END IF 
+	END FOR 
+	RETURN count 
+END characterCounter
+	
+// Function to convert a dictionary value to a string, separated by commas
+FUNCTION dictToString(dct, position)
+    result <-- ""
+    FOR i <-- 0 TO dct[position].length - 1 DO
+        IF i > 0 THEN
+            result <-- result + ", "
+        END IF
+        result <-- result + dct[position][i]
+    END FOR
+    RETURN result
+END dictToString
+
+// Function to remove and replace a specific value
+FUNCTION cleanList(string, split, removal, replacement):
+	wordList <-- []
+	currentWord <-- ""
+	
+	// split the input string using the split character
+	FOR char IN string DO 
+		IF char = split THEN 
+			IF currentWord <> '' THEN 
+				wordList.append(currentWord)
+				currentWord <-- ""
+			END IF 
+		ELSE 
+			currentWord <-- currentWord  char
+		END IF 
+	END FOR 
+	
+	// add the last word to the list if not empty 
+	IF currentWord <> "" THEN 
+		wordList.append(currentWord)
+	END IF
+
+	cleanedList <-- []
+	
+	// Replace the specified removal with the replacement for each word 
+	FOR word IN wordList DO 
+		cleanedWord <-- ""
+		FOR char in word:
+			IF char == remove:
+				cleanedWord <-- cleanedWord + replacement
+			ELSE:
+				cleanedWord <-- cleanedWord + char
+			END IF
+		END FOR
+		cleanedList.append(cleanedWord)
+	END FOR
+	
+END cleanList
+
+FUNCTION wordCount(input)
+	split <-- " "
+	currentWord <-- ""
+	wordList <-- []
+	FOR char IN input DO 
+		IF char = split
+			wordList.append(currentWord)
+		ELSE
+			currentWord <-- currentWord + char
+		END IF 
+	END FOR 
+	
+	wordCount <-- wordList.length
+
+	RETURN wordCount
+END wordCount
+
+// swap position of items in a list
+FUNCTION swapPosition(list, pos1, pos2)
+	saveItem <-- list[pos1]
+	list[pos1] <-- list[pos2]
+	list[pos2] <-- saveItem
+	RETURN list
+END swapPosition
+
+FUNCTION fileToDict(fileName)
+	file <-- OPEN_READ(fileName)
+	currentList <--[]
+	currentDict <-- []
+	counter <-- 0
+	FOR char in file 
+		currentWord <-- ""
+		IF char = "," THEN
+			currentList.append(currentWord)
+		ELSE IF char = "\n" THEN
+			counter <-- counter + 1
+			currentDict.append(currentList)
+			currentList <-- []
+		ELSE
+			currentWord <-- currentWord + char
+		END IF
+	END FOR 
+	RETURN currentDict
+END fileToDict
+
+FUNCTION listToFile(fileName, list)
+	file <-- OPEN_APPEND(fileName)
+	FOR list IN lists
+		FOR item IN list
+			file.WRITELINE(item)
+			last <-- list[list.length] - 1
+			IF item <> last 
+				file.WRITELINE(",")
+			END IF 
+		END FOR
+		file.WRITELINE("\n")
+	END FOR 
+END listToFile
+	
+FUNCTION max(value)
+	max <-- value[0]
+	FOR num IN value
+		IF num > max
+			max <-- num
+		END IF 
+	END FOR
+END max
+
+FUNCTION min(value) 
+	min <-- value[0]
+	FOR num IN value 
+		IF num < min
+			min <-- num 
+		ND IF
+	END FOR 
+END min
+
+FUNCTION index(list, target)
+	index <-- 0
+	counter <-- 0
+	FOR element IN list DO 
+		IF element = target THEN
+			index <-- counter
+		END IF 
+		counter <-- counter + 1
+	END FOR
+	RETURN index
+END index
+
+FUNCTION delete(list, position)
+	deletedList = []
+	FOR item IN list DO 
+		IF item <>ist[position]
+			deletedList.append(item)
+		END IF
+	END FOR
+	RETURN deletedList 
+END delete
+
+FUNCTION start()
+	candidateFile <-- OPEN_READ("candidates.txt")
+	IF candidateFile = ""
+		REPEAT
+			PRINT("Input the candidates last name then firstname, \nin order of how candidates will be placed from first to last, \nseperating the candidates by commas, not the names \n> ")
+			INPUT(inputCandidates)
+			candidateWordCount <-- wordCount(inputCandidates)
+			IF candidatesWordCount / 2 - 1 <> candidateCommaCount
+				PRINT("\nIncorrect input, please try again")
+			END IF 
+		UNTIL candidatesWordCount / 2 - 1 = candidateCommaCount
+
+		REPEAT
+			PRINT("\nInput the corresponding party of the candidate \nin the order of the previous input, separating each party name by commas \n> ")
+			INPUT(inputParty)
+			partyCommaCount <-- characterCounter(inputParty, ',')
+			IF partyCommaCount <> candidateCommaCount
+				PRINT("\nIncorrect input, please try again")
+			END IF
+		UNTIL partyCommaCount = candidateCommaCount
+
+		candidates <-- cleanList(inputCandidates, ',', ',', '')
+		party <-- cleanList(inputParty, ',',',','')
+		CALL listToFile('candidates.txt', candidates, party)
+		
+	ELSE 
+		candidates <-- fileToDict('candidates.txt')
+	END IF
+
+	PRINT('\nPress enter to continue to the voting system \nor enter password to count votes \n> ')
+	INPUT(decision)
+	IF decision = '#theHardestPasswordForTheElectorialCountingSystem123456789'
+		CALL counting()
+	END IF 
+	REPEAT 
+		PRINT("\nWhat is your full name \n> ")
+		INPUT(voterName)
+		IF wordCount(voterName) <> (2 OR 3) OR characterCount(voterName, ',') <> 0
+			PRINT('\nIncorrect input, please try again')
+		END IF 
+	UNTIL wordCount(voterName) = (2 OR 3) AND characterCounter(voterName, ',') = 0
+
+	REPEAT
+		PRINT("\nWhere do you live, be sure to include\n 'house number, street name, suburb, postcode' \nin this exact format \n> ")
+		INPUT(voterAddress)
+		IF wordCount(voterAddress) / 2 - 1 <> (6 OR 5) characterCounter(voterAddress, ',') <> 3
+			PRINT('\nIncorrect input, please try again')
+		END IF 
+	UNTIL wordCount(voterAddress) / 2 - 1 = (6 OR 5) characterCounter(voterAddress, ',') = 3
+
+	REPEAT 
+		PRINT("\nHave you voted before, enter as y or n \n> ")
+		INPUT(voterPriorHistory)
+		IF voterPriorHistory <> ('n' OR 'y')
+			PRINT('\nIncorrect input, please try again')
+		END IF
+	UNTIL voterPriorHistory = ('n' OR 'y')
+	
+	IF voterPriorHistory = 'n'
+		PRINT(\nDuring the voting process, you will be given a list of candidates, \nyou will then rank these candidates from most to least preferred, 1 being the most preferred. \nThe position of the number you assign will correspond with the position of the candidate. \nYou will be able to see these instructions again during the voting \nprocess if you need help')
+	
+	
+	voterInputKey <-- []
+	voterInputKey.append(voterName)
+	voterInputKey.append(voterAddress)
+
+	voterList <-- fileToDict('voters.txt')
+
+	completedVoters <-- []
+	FOR votes IN voterList
+		completedVoters.append(voters[6])
+
+	FOR voter in voterList
+		voter <-- delete(voterList, 6)
+	
+	voterListCounter <-- -1
+	WHILE TRUE DO
+		voterListCounter <-- voterListCounter + 1
+		IF voterList[voterListCounter] = voterInputKey
+			voterListCounter = 0
+			WHILE TRUE DO 
+				IF completedVoters[voterListCounter] = 'Yes' completedVoter[voterListCounter]
+					PRINT('\nYou have already voted, please do not try again')
+					CALL start()
+				END IF
+				IF voterListCounter = completedVoters.length
+					voterList <-- fileToDict('voters.txt')
+					voterKey <-- []
+					voterKey.append(voterName)
+					voterKey.append(voterAddress)
+					voterKey.append('Yes')
+					voterList[voterListCounter] <-- voterKey
+					voterFile <-- OPEN_WRITE('voters.txt')
+					FOR voters IN voterList
+						FOR items IN voters
+							voterFile.WRITELINE(items)
+							last <-- voters.length - 1
+							IF item <> voters[last]
+								voterFile.WRITELINE(',')
+							END IF
+						END FOR
+						voterFile.WRITELINE('\n')					
+					END FOR 
+
+					PRINT('\nYou are eligible to vote, you may continue to the voting section')
+					CALL voting()
+
+				END IF
+			END WHILE
+		END IF 
+
+		IF voterListCounter = voterList.length - 1
+			PRINT('\nYou are not eligible to vote')
+			CALL start()
+		END IF 
+	END WHILE 
+END start
+
+FUNCTION voting()
+	candidates <-- fileToDict('candidates.txt')
+	PRINT('\nEnter according to the order of the candidates, from most prefered being 1, to least prefered being ' + candidates[1].length + '\n' + dictToString(candidates, 1) + '\n> ')
+	INPUT(vote)
+	CALL listToFile('votes.txt', [vote])
+	CALL START
+END voting
+
+FUNCTION counting()
+	votes <-- fileToDict('votes.txt')
+	candidates <-- fileToDict('candidates.txt')
+	WHILE candidates[1].length <> 1
+		candidateScore <-- []
+		candidateScore.append([0] * candidates[0].length)
+		
+		counter <-- 0 
+		WHILE counter < votes.length
+			counter <-- counter + 1 
+			IF counter IN votes 
+				value = min(votes[counter])
+				votePosition <-- index(votes[counter], value)
+				candidateScore[votePosition] <-- candidateScore[votePosition] + 1
+			END IF 
+		END WHILE 
+		
+		IF candidates[1].length = 2 AND candidateScore[0] = candidateScore[1]
+			eliminatePosition = random.choice(0, 1)
+		ELSE
+			eliminateValue <-- min(candidateScore)
+			eliminatePosition <-- index(candidateScore, eliminateValue)
+		END IF
+
+		candidates[0] <-- delete(candidates[1], eliminatePosition)
+		candidates[1] <-- delete(candidates[2], eliminatePosition)
+		FOR lists IN votes
+			votes[lists] <-- delete(votes[lists], eliminatePosition)
+		END FOR
+
+	END WHILE
+	PRINT('\nThe two candidates who are most preferred are ' + candidates[0][0] + ' and \n' + candidates[0][1] + ' of the ' + candidates[1][0] + ' party and ' + candidates[1][1] + ' party, respectively')
+
+END counting
+
+CALL start();
+			
+		
+	
+
